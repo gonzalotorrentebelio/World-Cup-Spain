@@ -1,0 +1,536 @@
+cultureInfo es-ES
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "resultados.derrotas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Derrotas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Derrotas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.octavos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Octavos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Octavos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.empates_grupos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Empates grupos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Empates": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.diferencia_de_goles": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Diferencia de goles"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Diferencia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.derrotas_grupos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Derrotas grupos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Derrotas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.final": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Final"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Final": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.tercer_puesto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Tercer puesto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "3.º puesto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.victorias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Victorias"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Victorias": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.empates": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Empates"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Empates": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.goles_marcados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Goles marcados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "A favor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.goles_encajados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Goles encajados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "En contra": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.partidos_jugados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Partidos jugados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TOTAL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.dieciseisavos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Dieciseisavos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "16avos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.cuartos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Cuartos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cuartos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.semifinales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Semifinales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Semifinal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.victorias_grupos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Victorias grupos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Victorias": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.goles_totales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Goles totales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TOTAL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.pasa_de_fase": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Pasa de fase"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Clasifica": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "jugadores.calificación_media": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Jugadores",
+			          "ConceptualProperty": "Calificación media"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Calificación media": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.penaltis_semifinales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Penaltis Semifinales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Semifinal penaltis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.penaltis_tercer_puesto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Penaltis Tercer puesto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "3.º puesto penaltis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.penaltis_octavos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Penaltis Octavos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Octavos penaltis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.penaltis_dieciseisavos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Penaltis Dieciseisavos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "16avos penaltis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.penaltis_cuartos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Penaltis Cuartos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cuartos penaltis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resultados.penaltis_final": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resultados",
+			          "ConceptualProperty": "Penaltis Final"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Final penaltis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,172 @@
+table Resultados
+	lineageTag: 50cfc584-9451-5dd3-81e1-d2e4ac970ede
+
+	measure 'Partidos jugados' = COUNTROWS(Resultados) + 0
+		formatString: 0
+		lineageTag: 5f762a45-584c-57f5-b1f9-53ef77ebd5b9
+
+	measure Victorias = CALCULATE([Partidos jugados], Resultados[Resultado] = "Victoria")
+		formatString: 0
+		lineageTag: f7da3327-d7ef-5ce8-8e82-c0b794b1ae3c
+
+	measure Empates = CALCULATE([Partidos jugados], Resultados[Resultado] = "Empate")
+		formatString: 0
+		lineageTag: c9891e41-8848-5ee1-a414-be6cf43d38bc
+
+	measure Derrotas = CALCULATE([Partidos jugados], Resultados[Resultado] = "Derrota")
+		formatString: 0
+		lineageTag: 8463327f-4c60-538e-8884-059b782b40b9
+
+	measure 'Goles marcados' = SUM(Resultados[GF]) + 0
+		formatString: 0
+		lineageTag: a2fc2c31-a0f6-545b-8d7c-afcee4cf75c7
+
+	measure 'Goles encajados' = SUM(Resultados[GC]) + 0
+		formatString: 0
+		lineageTag: 2f2f2d45-d3ef-5d8e-9cdc-eadeb5c8f445
+
+	measure 'Goles totales' = [Goles marcados] + [Goles encajados]
+		formatString: 0
+		lineageTag: d39e7147-d6c8-5b5e-8e2b-40e505789e56
+
+	measure 'Diferencia de goles' = [Goles marcados] - [Goles encajados]
+		formatString: +0;-0;0
+		lineageTag: 9ed5a0f7-9d49-53ee-a614-75d93f814ede
+
+	measure 'Penaltis marcados' = SUM(Resultados[PF]) + 0
+		formatString: 0
+		lineageTag: 85fc9a04-bbb6-5407-946b-08a22f57bbff
+
+	measure 'Penaltis encajados' = SUM(Resultados[PC]) + 0
+		formatString: 0
+		lineageTag: 4eb68335-a87b-53ee-a1be-ba286511817e
+
+	measure 'Victorias grupos' = CALCULATE([Victorias], Resultados[ronda] = "Grupos")
+		formatString: 0
+		lineageTag: 4f9df223-4ce4-5fa7-aa44-12d81f012c94
+
+	measure 'Empates grupos' = CALCULATE([Empates], Resultados[ronda] = "Grupos")
+		formatString: 0
+		lineageTag: 7f1a0ecc-08b9-5ec7-8aa9-7af541504d4a
+
+	measure 'Derrotas grupos' = CALCULATE([Derrotas], Resultados[ronda] = "Grupos")
+		formatString: 0
+		lineageTag: e57b1e54-8200-5c28-b868-8cf2b6107fb1
+
+	measure 'Pasa de fase' = IF(DISTINCTCOUNT(Selecciones[Selección]) = 1, IF(CALCULATE([Partidos jugados], Resultados[ronda] = "Dieciseisavos") > 0, "Sí", "No"), "—")
+		lineageTag: a1b84a6f-4e37-5b15-aabb-e2c7b804814d
+
+	measure Marcador = IF([Partidos jugados] = 1, [Goles marcados] & " - " & [Goles encajados], "—")
+		lineageTag: eeb02d3b-473e-50f7-91ea-57bb60ad19da
+
+	measure Dieciseisavos = CALCULATE([Marcador], Resultados[ronda] = "Dieciseisavos")
+		lineageTag: d7c8942f-6036-5672-9c43-942a077a9fed
+
+	measure Octavos = CALCULATE([Marcador], Resultados[ronda] = "Octavos")
+		lineageTag: 78bd1954-bc76-54ea-af87-62b89ee4fc95
+
+	measure Cuartos = CALCULATE([Marcador], Resultados[ronda] = "Cuartos")
+		lineageTag: a03ab65a-2a10-5d4b-9ec2-682c2f1525b3
+
+	measure Semifinales = CALCULATE([Marcador], Resultados[ronda] = "Semifinales")
+		lineageTag: 62f41f87-0f12-5137-8578-868f797b6f69
+
+	measure 'Tercer puesto' = CALCULATE([Marcador], Resultados[ronda] = "Tercer puesto")
+		lineageTag: 293946c5-f5d2-533f-bcda-9884946695a7
+
+	measure Final = CALCULATE([Marcador], Resultados[ronda] = "Final")
+		lineageTag: 3981bc9f-7238-50b3-917d-716097682375
+
+	measure 'Marcador penaltis' = IF([Partidos jugados] = 1 && [Penaltis marcados] + [Penaltis encajados] > 0, "P: " & [Penaltis marcados] & " - " & [Penaltis encajados], " ")
+		lineageTag: 2706ac49-8d7d-51d6-95e1-497c98787bf7
+
+	measure 'Penaltis Dieciseisavos' = CALCULATE([Marcador penaltis], Resultados[ronda] = "Dieciseisavos")
+		lineageTag: f3944da0-2956-5ba8-bea6-abe344a3739f
+
+	measure 'Penaltis Octavos' = CALCULATE([Marcador penaltis], Resultados[ronda] = "Octavos")
+		lineageTag: 45828beb-71a5-565c-a269-c44f817af1ce
+
+	measure 'Penaltis Cuartos' = CALCULATE([Marcador penaltis], Resultados[ronda] = "Cuartos")
+		lineageTag: aa898ec6-d8e0-5c53-8db2-15cf6bc22cf0
+
+	measure 'Penaltis Semifinales' = CALCULATE([Marcador penaltis], Resultados[ronda] = "Semifinales")
+		lineageTag: ca18c184-20a8-5d07-a57f-db157b608361
+
+	measure 'Penaltis Tercer puesto' = CALCULATE([Marcador penaltis], Resultados[ronda] = "Tercer puesto")
+		lineageTag: 197fed37-b3a4-5435-a6ac-749102b481ed
+
+	measure 'Penaltis Final' = CALCULATE([Marcador penaltis], Resultados[ronda] = "Final")
+		lineageTag: fe80ff72-99d2-5d37-ab98-a2a21b33fc02
+
+	column index_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: 3940b811-8c22-51a1-8e21-784c0126c40f
+		summarizeBy: none
+		sourceColumn: index_partido
+
+	column ronda
+		dataType: string
+		lineageTag: e0e4cd00-0ea8-5fab-87a7-83691a30ded8
+		summarizeBy: none
+		sourceColumn: ronda
+
+	column Seleccion
+		dataType: string
+		lineageTag: 5f6ee81c-eeb3-5cd7-a8ab-423daa080dfd
+		summarizeBy: none
+		sourceColumn: Seleccion
+
+	column Rival
+		dataType: string
+		lineageTag: df065fed-ff08-5cb0-b191-4722f4722eed
+		summarizeBy: none
+		sourceColumn: Rival
+
+	column GF
+		dataType: int64
+		formatString: 0
+		lineageTag: 8633b5a0-5091-5eab-820b-e9483e7bfd74
+		summarizeBy: none
+		sourceColumn: GF
+
+	column GC
+		dataType: int64
+		formatString: 0
+		lineageTag: 87371b6e-929e-5acc-9722-d98067079948
+		summarizeBy: none
+		sourceColumn: GC
+
+	column PF
+		dataType: int64
+		formatString: 0
+		lineageTag: 6618799b-b8d5-5207-b559-ac8913733084
+		summarizeBy: none
+		sourceColumn: PF
+
+	column PC
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c773bb2-3642-5a16-b20b-40dacf27d5f2
+		summarizeBy: none
+		sourceColumn: PC
+
+	column Resultado = IF(Resultados[GF] > Resultados[GC], "Victoria", IF(Resultados[GF] = Resultados[GC], "Empate", "Derrota"))
+		dataType: string
+		lineageTag: c697f3ab-e807-529a-9b80-d5e149c217ff
+		summarizeBy: none
+
+	partition Resultados = m
+		mode: import
+		source =
+				let
+				    Locales = Table.SelectColumns(Partidos, {"index_partido", "ronda", "seleccion_local", "seleccion_visitante", "marcador_local", "marcador_visitante", "penalty_local", "penalty_visitante"}),
+				    LocalesRenombrados = Table.RenameColumns(Locales, {{"seleccion_local", "Seleccion"}, {"seleccion_visitante", "Rival"}, {"marcador_local", "GF"}, {"marcador_visitante", "GC"}, {"penalty_local", "PF"}, {"penalty_visitante", "PC"}}),
+				    Visitantes = Table.SelectColumns(Partidos, {"index_partido", "ronda", "seleccion_visitante", "seleccion_local", "marcador_visitante", "marcador_local", "penalty_visitante", "penalty_local"}),
+				    VisitantesRenombrados = Table.RenameColumns(Visitantes, {{"seleccion_visitante", "Seleccion"}, {"seleccion_local", "Rival"}, {"marcador_visitante", "GF"}, {"marcador_local", "GC"}, {"penalty_visitante", "PF"}, {"penalty_local", "PC"}}),
+				    Resultados = Table.Combine({LocalesRenombrados, VisitantesRenombrados})
+				in
+				    Resultados
+
+	annotation PBI_ResultType = Table
+

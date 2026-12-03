@@ -1,0 +1,25 @@
+relationship a17ecc4b-3bf4-55fa-95bd-2eaa5a67bbab
+	fromColumn: Jugadores.seleccion_nacional
+	toColumn: Selecciones.Selección
+
+relationship a238e0e9-1f62-5797-8ee9-5d97964d3ea6
+	fromColumn: Resultados.Seleccion
+	toColumn: Selecciones.Selección
+
+relationship 395e9d42-e9a8-5108-ad3d-66eb56d9f551
+	fromColumn: Eventos.nombre_jugador
+	toColumn: Jugadores.nombre_jugador
+
+relationship 44d23877-1ba0-5256-9721-8a7a3728af19
+	fromColumn: Eventos.index_partido
+	toColumn: Partidos.index_partido
+
+relationship 77196c46-7b83-5dfe-933a-de4f5c928907
+	fromColumn: Resultados.index_partido
+	toColumn: Partidos.index_partido
+
+relationship c19f2243-bb8c-4ff0-b9f6-619ac1b41fb1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Partidos.fecha_partido
+	toColumn: LocalDateTable_8593ecd0-f36d-4d7c-897d-ad3d0fa2a028.Date
+

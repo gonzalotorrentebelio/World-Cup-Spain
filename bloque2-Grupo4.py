@@ -344,7 +344,7 @@ coinciden = (top15["ranking_valor"] <= 15).sum()
 pocos_minutos = (top15["minutos_jugados"] < 90).sum()
 
 # ¿Coinciden los jugadores más valiosos con los que mejor rendimiento han dado?
-# No: 0 de los 15 jugadores con mayor índice están entre los 15 más valiosos.
+# No, ninguno de los 15 jugadores con mayor índice están entre los 15 más valiosos.
 # Esta comparación exige cautela porque 12 de los 15 han jugado menos de 90 minutos;
 # el primero, Kaan Ayhan, solo disputó 2 minutos. Al dividir entre minutos jugados,
 # pocas acciones en poco tiempo pueden producir un índice desproporcionadamente alto.

@@ -1,0 +1,21 @@
+table Selecciones
+	lineageTag: 4a207bd7-b968-5b16-83bb-2d7978162194
+
+	column Selección
+		dataType: string
+		lineageTag: c62d9027-7903-515a-8dd5-e44be8013e64
+		summarizeBy: none
+		sourceColumn: Selección
+
+	partition Selecciones = m
+		mode: import
+		source =
+				let
+				    Equipos = Table.SelectColumns(Jugadores, {"seleccion_nacional"}),
+				    Unicos = Table.Distinct(Equipos),
+				    Renombrada = Table.RenameColumns(Unicos, {{"seleccion_nacional", "Selección"}})
+				in
+				    Renombrada
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+
+annotation PBI_QueryOrder = ["Partidos", "Jugadores", "Eventos", "Selecciones", "Resultados"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Partidos
+ref table Jugadores
+ref table Eventos
+ref table Selecciones
+ref table Resultados
+ref table DateTableTemplate_660c335b-d0f8-42dd-8bb0-1c6fa346da9f
+ref table LocalDateTable_8593ecd0-f36d-4d7c-897d-ad3d0fa2a028
+
+ref cultureInfo es-ES
+

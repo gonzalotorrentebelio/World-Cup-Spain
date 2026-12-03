@@ -1,0 +1,57 @@
+{
+  "name": "Mundial 2026 - Verde y oro",
+  "dataColors": [
+    "#00834A",
+    "#1556CF",
+    "#D12239",
+    "#09244D",
+    "#33A76A",
+    "#6E9DF2"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#112B4A",
+  "tableAccent": "#1556CF",
+  "good": "#00834A",
+  "neutral": "#1556CF",
+  "bad": "#D12239",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 15
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 20
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 42
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
