@@ -1,5 +1,7 @@
-# BLOQUE 4 - GRUPO 4 - Apartados 1 a 4 (V5)
-# Ejecutar junto a jugadoresWC2026.xlsx, con FOOTBALL_DATA_TOKEN configurado.
+# BLOQUE 4 - GRUPO 4 - Apartados 1 a 7 (V5)
+# Se puede ejecutar con el botón de ejecutar/depurar (python bloque4-Grupo4.py):
+# hace todas las consultas a las APIs y guarda los resultados y gráficos en Resultados_Bloque4.
+# Para ver el dashboard interactivo del punto 7:  streamlit run bloque4-Grupo4.py
 # 1. GIT: integrar este script y los bloques anteriores en el repositorio
 # compartido, mediante ramas, commits y la integración del trabajo de cada miembro.
 # Entregar el enlace real al repositorio. Este script no sustituye ese trabajo.
@@ -20,14 +22,20 @@
 
 import os
 import time
+from datetime import datetime
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import pandas as pd
 import plotly.express as px
+import streamlit as st
 
 URL = 'https://api.football-data.org/v4'
-TOKEN = os.environ.get('FOOTBALL_DATA_TOKEN', '')
-if not TOKEN:
-    raise SystemExit('Configura la variable de entorno FOOTBALL_DATA_TOKEN.')
+# Token de football-data.org. Si existe la variable de entorno FOOTBALL_DATA_TOKEN se usa esa;
+# si no, el del grupo escrito aquí, para que el script funcione sin configurar nada.
+TOKEN_GRUPO = 'a7c9bfdcc74040f495bb6ce7ebc0103b'
+TOKEN = os.environ.get('FOOTBALL_DATA_TOKEN', TOKEN_GRUPO)
+
 HEADERS = {'X-Auth-Token': TOKEN, 'Accept': 'application/json'}
 
 # Todos los resultados se guardan en una carpeta junto al script.
@@ -75,7 +83,7 @@ print('Población:', N, 'jugadores;', jugadores['seleccion_nacional'].nunique(),
 # No se inventan coincidencias por parecido ni se unen homónimos sin revisar.
 def normalizar(serie):
     return (serie.fillna('').astype(str).str.normalize('NFKD')
-            .str.replace(r'[\u0300-\u036f]', '', regex=True).str.lower().str.strip()
+            .str.replace('[\u0300-\u036f]', '', regex=True).str.lower().str.strip()
             .str.replace(r'[^\w\s]', ' ', regex=True).str.replace(r'\s+', ' ', regex=True).str.strip())
 
 # Quitar solo siglas habituales en los extremos; no eliminar partes del nombre.
@@ -290,3 +298,167 @@ print('Revisar las coberturas por grupo antes de generalizar las conclusiones.')
 jugadores.to_csv(ruta('04_resultados_jugadores.csv'), index=False)
 
 print('Archivos guardados en:', RESULTADOS)
+
+
+# 5. DOCUMENTACIÓN DE LA API DE OPENSTREETMAP
+# https://wiki.openstreetmap.org/wiki/API_v0.6
+# La API v0.6 sirve para leer y editar elementos del mapa (nodos, vías, relaciones)
+# a partir de su id, pero no permite buscar un lugar por su nombre.
+# Para pasar de un nombre a coordenadas OpenStreetMap usa su buscador, Nominatim,
+# que trabaja sobre los mismos datos:
+# https://nominatim.org/release-docs/latest/api/Search/
+# URL: https://nominatim.openstreetmap.org/search
+# Parámetros que usamos:
+#   q       -> texto a buscar (p. ej. "Estadio Azteca, Mexico City")
+#   format  -> json, para leer la respuesta con r.json()
+#   limit   -> número máximo de resultados (nos basta con 1)
+# Respuesta: una lista de lugares; cada uno trae lat, lon (como texto),
+# display_name, class y type. Si no encuentra nada devuelve una lista vacía.
+# Normas de uso (https://operations.osmfoundation.org/policies/nominatim/):
+# no necesita clave, pero hay que mandar un User-Agent que nos identifique y
+# hacer como máximo 1 petición por segundo. Los datos son de OpenStreetMap (citar la fuente).
+
+URL_NOMINATIM = 'https://nominatim.openstreetmap.org/search'
+ENTRADA = ruta('04_6_estadios.xlsx')
+SALIDA = ruta('04_6_estadios_coordenadas.xlsx')
+
+# Sesión con User-Agent y reintentos, como en la clase de APIs
+sesion = requests.Session()
+sesion.headers.update({'User-Agent': 'proyecto-mundial2026-imat/1.0 (uso docente, Comillas ICAI)'})
+reintentos = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504])
+sesion.mount('https://', HTTPAdapter(max_retries=reintentos))
+
+
+def buscar(texto):
+    """Pide a Nominatim el texto y devuelve (lat, lon, nombre en OSM) o None si no lo encuentra."""
+    r = sesion.get(URL_NOMINATIM, params={'q': texto, 'format': 'json', 'limit': 1}, timeout=10)
+    r.raise_for_status()
+    time.sleep(1)  # máximo 1 petición por segundo
+    resultados = r.json()
+    if len(resultados) == 0:
+        return None
+    lugar = resultados[0]
+    return float(lugar['lat']), float(lugar['lon']), lugar['display_name']
+
+
+# 6. Función que parte de un Excel con nombres de estadios y añade su latitud y longitud
+def coordenadas_estadios(fichero):
+    df = pd.read_excel(fichero)
+
+    # Los nombres del Mundial son tipo "Mexico City Stadium (Estadio Azteca)":
+    # el nombre real va entre paréntesis, así que lo sacamos con una expresión regular.
+    # Si no hay paréntesis nos quedamos con el nombre tal cual.
+    df['nombre_real'] = df['estadio'].str.extract(r'\((.+)\)', expand=False)
+    df['nombre_real'] = df['nombre_real'].fillna(df['estadio'])
+
+    latitudes = []
+    longitudes = []
+    nombres_osm = []
+    for i in df.index:
+        nombre = df.loc[i, 'nombre_real']
+        # Si el Excel trae la ciudad, la añadimos para no confundir estadios con el mismo nombre
+        if 'ciudad' in df.columns and pd.notna(df.loc[i, 'ciudad']):
+            texto = nombre + ', ' + df.loc[i, 'ciudad']
+        else:
+            texto = nombre
+
+        try:
+            resultado = buscar(texto)
+            # Segundo intento solo con el nombre del estadio
+            if resultado is None and texto != nombre:
+                resultado = buscar(nombre)
+        except requests.exceptions.RequestException as e:
+            print('Error consultando', texto, ':', e)
+            resultado = None
+
+        if resultado is None:
+            print('No encontrado:', texto)
+            latitudes.append(None)
+            longitudes.append(None)
+            nombres_osm.append(None)
+        else:
+            print('OK:', texto, '->', resultado[0], resultado[1])
+            latitudes.append(resultado[0])
+            longitudes.append(resultado[1])
+            nombres_osm.append(resultado[2])
+
+    df['lat'] = latitudes
+    df['lon'] = longitudes
+    df['nombre_osm'] = nombres_osm
+    # Guardamos cuándo se extrajeron los datos, porque vienen de una API
+    df['extraido_en'] = datetime.now().isoformat(timespec='seconds')
+    return df
+
+
+# Excel de entrada con los 16 estadios distintos de partidosWC26.xlsx (Bloque 1)
+partidos = pd.read_excel(os.path.join(BASE, 'partidosWC26.xlsx'))
+lista_estadios = partidos[['estadio', 'ciudad_partido', 'pais_partido']].drop_duplicates()
+lista_estadios = lista_estadios.rename(columns={'ciudad_partido': 'ciudad', 'pais_partido': 'pais'})
+lista_estadios.to_excel(ENTRADA, index=False)
+
+# Igual que con football-data: si ya tenemos las coordenadas no repetimos las consultas
+if os.path.exists(SALIDA):
+    estadios = pd.read_excel(SALIDA)
+else:
+    estadios = coordenadas_estadios(ENTRADA)
+    # Comprobación: todos los estadios deberían caer dentro de Norteamérica
+    fuera = estadios[(estadios['lat'] < 10) | (estadios['lat'] > 60) |
+                     (estadios['lon'] < -130) | (estadios['lon'] > -60)]
+    if len(fuera) > 0:
+        print('Revisar, coordenadas fuera de Norteamérica:\n', fuera[['estadio', 'lat', 'lon']])
+    estadios.to_excel(SALIDA, index=False)
+print('Estadios con coordenadas:', estadios['lat'].notna().sum(), 'de', len(estadios))
+
+
+# 7. DASHBOARD: mapa de Norteamérica con una burbuja por estadio
+st.set_page_config(page_title='Estadios del Mundial 2026', layout='wide')
+st.title('Estadios del Mundial 2026')
+
+# Goles de cada partido (sin contar los penaltis de la tanda)
+partidos['goles'] = partidos['marcador_local'] + partidos['marcador_visitante']
+
+# Selector de ronda en la barra lateral, ordenado como avanza el torneo
+st.sidebar.header('Filtros')
+orden_rondas = ['Grupos', 'Dieciseisavos', 'Octavos', 'Cuartos', 'Semifinales', 'Tercer puesto', 'Final']
+ronda = st.sidebar.selectbox('Ronda', ['Todas'] + orden_rondas)
+
+if ronda == 'Todas':
+    vista = partidos
+else:
+    vista = partidos[partidos['ronda'] == ronda]
+
+# Partidos y goles por estadio en la ronda elegida
+resumen = vista.groupby('estadio').agg(partidos=('index_partido', 'count'),
+                                       goles=('goles', 'sum')).reset_index()
+resumen['goles_por_partido'] = (resumen['goles'] / resumen['partidos']).round(2)
+
+# Añadimos las coordenadas de OpenStreetMap
+mapa = resumen.merge(estadios[['estadio', 'ciudad', 'pais', 'lat', 'lon']], on='estadio', how='left')
+sin_coordenadas = mapa['lat'].isna().sum()
+mapa = mapa.dropna(subset=['lat', 'lon'])
+
+c1, c2, c3 = st.columns(3)
+c1.metric('Partidos', int(mapa['partidos'].sum()))
+c2.metric('Goles', int(mapa['goles'].sum()))
+c3.metric('Estadios', len(mapa))
+
+if sin_coordenadas > 0:
+    st.warning(f'{sin_coordenadas} estadios no tienen coordenadas y no salen en el mapa.')
+
+# Burbuja en cada estadio: tamaño = partidos jugados, color = goles marcados
+fig = px.scatter_map(mapa, lat='lat', lon='lon', size='partidos', color='goles',
+                     hover_name='estadio',
+                     hover_data={'ciudad': True, 'partidos': True, 'goles': True,
+                                 'goles_por_partido': True, 'lat': False, 'lon': False},
+                     color_continuous_scale='YlOrRd', size_max=40,
+                     center={'lat': 35, 'lon': -98}, zoom=2.6, height=600,
+                     map_style='carto-positron',
+                     title=f'Partidos y goles por estadio ({ronda})')
+st.plotly_chart(fig, use_container_width=True)
+# También se guarda como HTML, para verlo aunque se ejecute sin Streamlit
+fig.write_html(ruta('04_7_mapa_estadios.html'))
+
+st.subheader('Datos por estadio')
+st.dataframe(mapa.sort_values('partidos', ascending=False), use_container_width=True)
+
+st.caption('Coordenadas: © colaboradores de OpenStreetMap (Nominatim).')
